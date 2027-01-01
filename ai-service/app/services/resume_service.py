@@ -1,5 +1,5 @@
 
-import fitz
+import pymupdf
 
 
 class ResumeService:
@@ -11,7 +11,7 @@ class ResumeService:
         """
 
         try:
-            with fitz.open(
+            with pymupdf.open(
                 stream=file_bytes,
                 filetype="pdf"
             ) as pdf:

@@ -8,6 +8,7 @@ from app.api.routes.langchain import router as langchain_router
 from app.api.routes.resume import router as resume_router
 from app.api.routes.job_match import router as job_match_router
 from app.api.routes.hr_interview import router as hr_interview_router
+from app.api.routes.rag import router as rag_router
 from app.api.routes.technical_interview import (
     router as technical_interview_router,
 )
@@ -89,6 +90,12 @@ app.include_router(
     interview_workflow.router,
     prefix="/api/v1/interviews",
     tags=["Interview Agents"],
+)
+
+app.include_router(
+    rag_router,
+    prefix="/api/v1",
+    tags=["RAG"]
 )
 
 app.include_router(session_router)

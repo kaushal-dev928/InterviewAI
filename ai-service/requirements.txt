@@ -5,3 +5,6 @@ pydantic
 pydantic-settings
 google-genai
 psycopg[binary]==3.3.11
+langchain-text-splitters==1.2.0
+pgvector
+mcp[cli]

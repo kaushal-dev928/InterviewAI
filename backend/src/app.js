@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import liveKitRoutes from "./routes/livekit.routes.js";
 
 const app = express();
 
@@ -27,6 +28,9 @@ app.get("/api/v1/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// LiveKit routes
+app.use("/api/v1/livekit", liveKitRoutes);
 
 // 404 handler
 app.use((req, res) => {
